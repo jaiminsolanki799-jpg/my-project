@@ -1,0 +1,87 @@
+{
+  "entity": {
+    "name": "Sample Buildworth LLP",
+    "entity_type": "LLP",
+    "id_number": "ACD-0001",
+    "gstin": "24ABYFM0000D1ZO",
+    "registered_office": "Sola, Ahmedabad, Gujarat - 380060",
+    "brief": "M/s. Sample Buildworth LLP (\"LLP\" or \"Corporate Debtor\") is a limited liability partnership incorporated under the Limited Liability Partnership Act, 2008, engaged in land development and construction."
+  },
+  "engagement": {
+    "rp_name": "Mr. [RP Name]",
+    "rp_designation": "Resolution Professional",
+    "rp_address": "Satellite, Ahmedabad, Gujarat - 380015",
+    "ibc_section": "Section 7",
+    "nclt_bench": "Ahmedabad Bench",
+    "case_number": "C.P.(IB)/413(AHM)2025",
+    "cirp_date": "30.01.2026",
+    "appointment_date": "06.08.2026",
+    "report_date": "31.10.2026",
+    "vrin": "304668",
+    "udin": "26113346PZIHUX5066"
+  },
+  "balance_sheet_basis": {
+    "as_on_date": "31.01.2026",
+    "source_description": "Tally Balance Sheet and group summaries furnished by the RP (adopted as position on 30.01.2026)",
+    "fallback_note": ""
+  },
+  "sources_of_information": [
+    "NCLT Ahmedabad Bench order dated 30.01.2026 initiating CIRP.",
+    "Audited Financial Statements for FY 2024-25.",
+    "Tally group summaries and ledgers as at 31.01.2026.",
+    "Bank statements, GST Electronic Credit Ledger, and AIS for FY 2024-25."
+  ],
+  "assets": [
+    {
+      "id": "L01",
+      "bs_head": "Intangible Assets",
+      "name": "Software - Tally",
+      "book_value": 0.13,
+      "rule_id": "software_license_tally",
+      "demand_email_date": "08.09.2026",
+      "docs_demanded": ["Tally license key, subscription validity, and invoice"],
+      "docs_received_status": "No supporting license records furnished by RP."
+    },
+    {
+      "id": "L02",
+      "bs_head": "Current Assets",
+      "name": "Inventories - Project Work-in-Progress (Land & Building)",
+      "book_value": 4059.24,
+      "outside_class": true,
+      "rule_id": "outside_class_demarcation",
+      "docs_demanded": ["Demarcation confirmation with L&B Valuer"],
+      "docs_received_status": "Immovable property WIP falls outside SFA class; valued by Land & Building RV."
+    },
+    {
+      "id": "L03",
+      "bs_head": "Current Assets",
+      "name": "Unsecured Loan - Individual Borrower (<24m)",
+      "book_value": 15.00,
+      "rule_id": "loan_within_24m_traced_bank",
+      "demand_email_date": "08.09.2026",
+      "docs_demanded": ["Loan agreement", "Security details", "Ledger account", "Balance confirmation"],
+      "docs_received_status": "Ledger and bank RTGS transfer (07.03.2025) furnished; RP confirmed loan agreement and balance confirmation are not available."
+    },
+    {
+      "id": "L04",
+      "bs_head": "Current Assets",
+      "name": "Cash and Bank Balances (Verified)",
+      "book_value": 0.23,
+      "rule_id": "bank_verified",
+      "demand_email_date": "08.09.2026",
+      "docs_demanded": ["Bank statement as on 30.01.2026", "Physical cash certificate from RP"],
+      "docs_received_status": "Bank statement verified Rs. 0.16 Lakhs and RP confirmed custody of Rs. 0.07 Lakhs physical cash."
+    },
+    {
+      "id": "L05",
+      "bs_head": "Current Assets",
+      "name": "GST Electronic Credit Ledger (Input Tax Credit)",
+      "book_value": 1.95,
+      "valuation_base_value": 46.99,
+      "rule_id": "gst_itc_verified_portal_going_concern",
+      "demand_email_date": "08.09.2026",
+      "docs_demanded": ["GST registration", "Electronic Credit Ledger as on 30.01.2026", "Returns & reversal confirmation"],
+      "docs_received_status": "Electronic Credit Ledger verified Rs. 46.99 Lakhs on portal vs Rs. 1.95 Lakhs in books (difference referred to RP); 50% FV on continuity, NIL LV on liquidation."
+    }
+  ]
+}

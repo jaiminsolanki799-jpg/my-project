@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IBC SFA Valuation Workbench | CA Dharmendra Dhelariya</title>
+  <style>
+    :root { --blue: #0f62a4; --bg: #f6f8fb; --card: #ffffff; --border: #dce3ec; --text: #1a2433; --muted: #5a6a7e; }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.45; }
+    header { background: var(--blue); color: #fff; padding: 16px 24px; }
+    header h1 { margin: 0; font-size: 20px; }
+    header p { margin: 4px 0 0; font-size: 13px; opacity: 0.9; }
+    main { max-width: 1180px; margin: 20px auto; padding: 0 16px 40px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 18px; margin-bottom: 16px; }
+    h2 { margin: 0 0 12px; font-size: 16px; color: var(--blue); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+    input, select, textarea { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 13px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
+    th, td { border: 1px solid var(--border); padding: 8px; text-align: left; vertical-align: top; }
+    th { background: #e8eff7; font-weight: 600; }
+    .num { text-align: right; }
+    .btn { background: var(--blue); color: #fff; border: none; padding: 9px 14px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 13px; margin-right: 8px; }
+    .btn.secondary { background: #fff; color: var(--blue); border: 1px solid var(--blue); }
+    .btn.danger { background: #c62828; }
+    .kpi-bar { display: flex; gap: 16px; flex-wrap: wrap; margin: 12px 0; }
+    .kpi { background: #eef5fc; border: 1px solid #c7ddf5; border-radius: 8px; padding: 10px 14px; min-width: 170px; }
+    .kpi span { display: block; font-size: 11px; color: var(--muted); text-transform: uppercase; }
+    .kpi strong { font-size: 18px; color: var(--blue); }
+    .warn { color: #b45309; font-size: 12px; margin-top: 6px; }
+  </style>
+</head>
+<body>
+<header>
+  <h1>IBC Regulation 35 SFA Valuation Workbench</h1>
+  <p>Registered Valuer: CA Dharmendra Takhatmal Dhelariya (IBBI/RV/06/2019/11555) | IBBI Circular No. IBBI/RV/103/2026 Format | 100% Browser-Local</p>
+</header>
+<main>
+  <div class="card">
+    <h2>1. Corporate Debtor & CIRP Engagement Details</h2>
+    <div class="grid">
+      <div><label>Entity Name</label><input id="entityName" placeholder="e.g., Areli Commerce Private Limited" /></div>
+      <div><label>Entity Type</label><select id="entityType"><option value="Company">Company (CIN)</option><option value="LLP">LLP (LLPIN)</option></select></div>
+      <div><label>CIN / LLPIN</label><input id="idNumber" placeholder="U46901GJ2019PTC108165" /></div>
+      <div><label>Resolution Professional (RP)</label><input id="rpName" placeholder="Mr. RP Name" /></div>
+      <div><label>CIRP / Valuation Date</label><input id="cirpDate" placeholder="DD.MM.YYYY" /></div>
+      <div><label>Appointment Date</label><input id="apptDate" placeholder="DD.MM.YYYY" /></div>
+      <div><label>NCLT Bench & Case No.</label><input id="caseNo" placeholder="Ahmedabad Bench | C.P.(IB)..." /></div>
+      <div><label>Balance Sheet Basis Adopted (Date & Source)</label><input id="bsBasis" placeholder="Provisional BS as on CIRP date / Latest Audited FY..." /></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>2. Asset-Wise Audit Trail (Balance Adopted &rarr; Docs Demanded vs. Received &rarr; FV / LV)</h2>
+    <button class="btn" onclick="addRow()">+ Add SFA Asset</button>
+    <div class="kpi-bar">
+      <div class="kpi"><span>Total Book Value</span><strong id="totBV">0.00</strong></div>
+      <div class="kpi"><span>Total Fair Value</span><strong id="totFV">0.00</strong></div>
+      <div class="kpi"><span>Total Liquidation Value</span><strong id="totLV">0.00</strong></div>
+      <div class="kpi"><span>NIL-Value Items</span><strong id="nilCount">0</strong></div>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>BS Head</th><th>Asset / Counterparty</th><th class="num">Book Value (Lakhs)</th>
+          <th>Rule Preset</th><th class="num">FV %</th><th class="num">LV % of FV</th>
+          <th class="num">FV</th><th class="num">LV</th>
+          <th>Docs Demanded</th><th>Docs Received / Gap</th><th></th>
+        </tr>
+      </thead>
+      <tbody id="assetBody"></tbody>
+    </table>
+    <div id="qaWarn" class="warn"></div>
+  </div>
+
+  <div class="card">
+    <h2>3. Export for Python .docx Generator or Copy for Gemini</h2>
+    <button class="btn" onclick="downloadJSON()">Download case.json (for CLI .docx build)</button>
+    <button class="btn secondary" onclick="copyGeminiPrompt()">Copy Structured Prompt for Gemini Skill</button>
+    <span id="copyMsg" style="font-size:12px; color:#15803d; margin-left:8px;"></span>
+  </div>
+</main>
+
+<script>
+const RULES = {
+  manual: { label: "Manual Override", fv: 0, lv: 0 },
+  bank_verified: { label: "Bank Verified (100% / 100%)", fv: 100, lv: 100 },
+  bank_unverified: { label: "Bank Unverified (NIL)", fv: 0, lv: 0 },
+  cash_verified: { label: "Cash Certificate Received (100%)", fv: 100, lv: 100 },
+  cash_unverified: { label: "No Cash Certificate (NIL)", fv: 0, lv: 0 },
+  receivables_third_party_doubtful_24m: { label: "Debtors >24m Doubtful (20% / 50%)", fv: 20, lv: 50 },
+  receivables_time_barred: { label: "Debtors >36m Time-Barred (NIL)", fv: 0, lv: 0 },
+  receivables_related_party_weak: { label: "Related Party Debtor Weak (10% / 50%)", fv: 10, lv: 50 },
+  loan_active_positive_nw: { label: "Loan Active +ve NW (20% / 50%)", fv: 20, lv: 50 },
+  loan_active_negative_nw: { label: "Loan Active -ve NW (5% / 40%)", fv: 5, lv: 40 },
+  loan_within_24m_traced_bank: { label: "Loan <24m Traced to Bank (50% / 50%)", fv: 50, lv: 50 },
+  vendor_advance_unverified: { label: "Vendor Advance Unverified (15% / 33%)", fv: 15, lv: 33.33 },
+  security_deposit_unverified: { label: "Security Deposit Unverified (25% / 50%)", fv: 25, lv: 50 },
+  tds_verified_ais_26as: { label: "TDS Verified 26AS/AIS (80% / 62.5%)", fv: 80, lv: 62.5 },
+  gst_itc_verified_portal_going_concern: { label: "GST ITC Portal Verified (50% / NIL)", fv: 50, lv: 0 },
+  deferred_tax_asset: { label: "Deferred Tax Asset (NIL)", fv: 0, lv: 0 },
+  software_license_tally: { label: "Tally Software License (NIL)", fv: 0, lv: 0 }
+};
+
+function addRow(prefill = {}) {
+  const tr = document.createElement("tr");
+  const opts = Object.entries(RULES).map(([k, v]) => `<option value="${k}" ${prefill.rule_id === k ? "selected" : ""}>${v.label}</option>`).join("");
+  tr.innerHTML = `
+    <td><input class="head" value="${prefill.bs_head || 'Current Assets'}" /></td>
+    <td><input class="name" value="${prefill.name || ''}" placeholder="Asset name" /></td>
+    <td><input class="bv num" type="number" step="0.01" value="${prefill.book_value ?? 0}" oninput="recalc()" /></td>
+    <td><select class="rule" onchange="applyRule(this)">${opts}</select></td>
+    <td><input class="fvp num" type="number" step="0.01" value="${prefill.fv_pct ?? 0}" oninput="recalc()" /></td>
+    <td><input class="lvp num" type="number" step="0.01" value="${prefill.lv_pct_of_fv ?? 0}" oninput="recalc()" /></td>
+    <td class="fv num">0.00</td>
+    <td class="lv num">0.00</td>
+    <td><textarea class="dem" rows="2" placeholder="Docs called for from RP...">${prefill.docs_demanded || ''}</textarea></td>
+    <td><textarea class="rec" rows="2" placeholder="What RP provided / gap...">${prefill.docs_received_status || ''}</textarea></td>
+    <td><button class="btn danger" style="padding:4px 8px;" onclick="this.closest('tr').remove();recalc();">x</button></td>
+  `;
+  document.getElementById("assetBody").appendChild(tr);
+  recalc();
+}
+
+function applyRule(sel) {
+  const tr = sel.closest("tr");
+  const r = RULES[sel.value];
+  if (r && sel.value !== "manual") {
+    tr.querySelector(".fvp").value = r.fv;
+    tr.querySelector(".lvp").value = r.lv;
+  }
+  recalc();
+}
+
+function recalc() {
+  let tbv = 0, tfv = 0, tlv = 0, nils = 0, missingDocs = 0;
+  document.querySelectorAll("#assetBody tr").forEach(tr => {
+    const bv = parseFloat(tr.querySelector(".bv").value) || 0;
+    const fvp = parseFloat(tr.querySelector(".fvp").value) || 0;
+    const lvp = parseFloat(tr.querySelector(".lvp").value) || 0;
+    const fv = +(bv * fvp / 100).toFixed(2);
+    const lv = +(fv * lvp / 100).toFixed(2);
+    tr.querySelector(".fv").textContent = fv === 0 ? "NIL" : fv.toFixed(2);
+    tr.querySelector(".lv").textContent = lv === 0 ? "NIL" : lv.toFixed(2);
+    tbv += bv; tfv += fv; tlv += lv;
+    if (fv === 0 || lv === 0) nils++;
+    if (!tr.querySelector(".dem").value.trim() || !tr.querySelector(".rec").value.trim()) missingDocs++;
+  });
+  document.getElementById("totBV").textContent = tbv.toFixed(2);
+  document.getElementById("totFV").textContent = tfv.toFixed(2);
+  document.getElementById("totLV").textContent = tlv.toFixed(2);
+  document.getElementById("nilCount").textContent = nils;
+  document.getElementById("qaWarn").textContent = missingDocs > 0 ? `Note: ${missingDocs} asset row(s) are missing 'Docs Demanded' or 'Docs Received' notes.` : "";
+}
+
+function buildCaseObject() {
+  const assets = [];
+  document.querySelectorAll("#assetBody tr").forEach((tr, i) => {
+    assets.push({
+      id: `A${String(i + 1).padStart(2, "0")}`,
+      bs_head: tr.querySelector(".head").value.trim(),
+      name: tr.querySelector(".name").value.trim() || `Asset ${i + 1}`,
+      book_value: parseFloat(tr.querySelector(".bv").value) || 0,
+      rule_id: tr.querySelector(".rule").value === "manual" ? null : tr.querySelector(".rule").value,
+      fv_pct: parseFloat(tr.querySelector(".fvp").value) || 0,
+      lv_pct_of_fv: parseFloat(tr.querySelector(".lvp").value) || 0,
+      docs_demanded: tr.querySelector(".dem").value.split(";").map(s => s.trim()).filter(Boolean),
+      docs_received_status: tr.querySelector(".rec").value.trim()
+    });
+  });
+  return {
+    entity: {
+      name: document.getElementById("entityName").value.trim() || "Corporate Debtor",
+      entity_type: document.getElementById("entityType").value,
+      id_number: document.getElementById("idNumber").value.trim() || "PENDING",
+      registered_office: "India"
+    },
+    engagement: {
+      rp_name: document.getElementById("rpName").value.trim() || "Resolution Professional",
+      cirp_date: document.getElementById("cirpDate").value.trim() || "PENDING",
+      appointment_date: document.getElementById("apptDate").value.trim() || "PENDING",
+      nclt_bench: document.getElementById("caseNo").value.trim() || "NCLT Bench",
+      case_number: document.getElementById("caseNo").value.trim() || "C.P. (IB)"
+    },
+    balance_sheet_basis: {
+      as_on_date: document.getElementById("cirpDate").value.trim() || "PENDING",
+      source_description: document.getElementById("bsBasis").value.trim() || "Provisional Balance Sheet furnished by RP"
+    },
+    sources_of_information: ["Documents furnished by RP and public MCA/IBBI records."],
+    assets
+  };
+}
+
+function downloadJSON() {
+  const blob = new Blob([JSON.stringify(buildCaseObject(), null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "ibc_sfa_case.json";
+  a.click();
+}
+
+function copyGeminiPrompt() {
+  const payload = JSON.stringify(buildCaseObject(), null, 2);
+  const prompt = `Use my ibc-sfa-valuation-drafter skill (Valuer: CA Dharmendra Dhelariya, IBBI/RV/06/2019/11555). Review this structured IBC SFA case data, verify the Balance Adopted -> Docs Demanded vs. Received audit trail, confirm FV/LV percentages, and generate the IBBI Circular No. IBBI/RV/103/2026 compliant Word (.docx) report:\n\n\`\`\`json\n${payload}\n\`\`\``;
+  navigator.clipboard.writeText(prompt).then(() => {
+    document.getElementById("copyMsg").textContent = "Copied prompt for Gemini!";
+    setTimeout(() => document.getElementById("copyMsg").textContent = "", 3000);
+  });
+}
+
+addRow({ bs_head: "Current Assets", name: "Bank Balance (Verified)", book_value: 1.64, rule_id: "bank_verified", fv_pct: 100, lv_pct_of_fv: 100, docs_demanded: "Bank statement covering CIRP date", docs_received_status: "Verified per bank statement" });
+addRow({ bs_head: "Current Assets", name: "Cash on Hand", book_value: 0.16, rule_id: "cash_unverified", fv_pct: 0, lv_pct_of_fv: 0, docs_demanded: "Physical cash certificate from RP", docs_received_status: "Not provided by RP" });
+</script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+{
+  "entity": {
+    "name": "Sample Trading Private Limited",
+    "entity_type": "Company",
+    "id_number": "U46901GJ2019PTC000001",
+    "registered_office": "Ahmedabad, Gujarat - 380058",
+    "brief": "M/s. Sample Trading Private Limited (\"Company\" or \"Corporate Debtor\") is a private limited company incorporated under the Companies Act, 2013, engaged in trading and distribution of consumer goods."
+  },
+  "engagement": {
+    "rp_name": "Mr. [RP Name]",
+    "rp_designation": "Resolution Professional",
+    "rp_address": "Ahmedabad, Gujarat - 380058",
+    "ibc_section": "Section 7",
+    "nclt_bench": "Ahmedabad Bench",
+    "case_number": "C.P. (IB) No. 49/7/AHM/2026",
+    "cirp_date": "10.06.2026",
+    "appointment_date": "31.07.2026",
+    "report_date": "",
+    "vrin": "",
+    "udin": ""
+  },
+  "balance_sheet_basis": {
+    "as_on_date": "10.06.2026",
+    "source_description": "Signed Unaudited Provisional Balance Sheet as on CIRP Date furnished by the RP",
+    "fallback_note": "The last audited financial statements available are for FY 2023-24; FY 2024-25, FY 2025-26, and CIRP-date statements are unaudited provisional."
+  },
+  "sources_of_information": [
+    "NCLT order dated 10.06.2026 initiating CIRP.",
+    "Signed Unaudited Provisional Balance Sheet and P&L as on 10.06.2026 furnished by the RP.",
+    "Audited Standalone Financial Statements for FY 2023-24.",
+    "Debtor-wise ageing statement and Kotak Mahindra Bank statements covering 10.06.2026.",
+    "Public-domain records on MCA and IBBI portals."
+  ],
+  "assets": [
+    {
+      "id": "A01",
+      "bs_head": "Non-Current Assets",
+      "name": "Unquoted Equity Investment - Wholly Owned Subsidiary",
+      "book_value": 1.00,
+      "rule_id": "unquoted_subsidiary_negative_nav",
+      "demand_email_date": "28.09.2026",
+      "docs_demanded": [
+        "Audited FS of subsidiary for FY 2024-25 and FY 2025-26",
+        "Provisional FS as on 10.06.2026",
+        "Original share certificates / demat statement"
+      ],
+      "docs_received_status": "Not made available by RP till date of Report. Only FY 2023-24 audited FS available showing negative net worth of Rs. (5.23) Lakhs.",
+      "counterparty_mca_note": "Active entity on MCA; not undergoing CIRP; Adjusted NAV after eliminating DTA is negative."
+    },
+    {
+      "id": "A02",
+      "bs_head": "Current Assets",
+      "name": "Trade Receivables - Third Parties",
+      "book_value": 143.36,
+      "rule_id": "receivables_third_party_doubtful_24m",
+      "demand_email_date": "28.09.2026",
+      "docs_demanded": [
+        "Party-wise ageing statement",
+        "Balance confirmations & acknowledgments of debt",
+        "Recovery proceedings & debtor GSTIN/address particulars"
+      ],
+      "docs_received_status": "Party-wise statement furnished with names and ageing (>24 months); balance confirmations, addresses, and GSTIN/PAN not made available.",
+      "receivables_7_params": {
+        "(i) Nature of Receivable": "Consumer goods trading receivables from retail stores and small distributors.",
+        "(ii) Credit Risk Profile & Related Party Status": "Unsecured third-party balances classified as doubtful by management.",
+        "(iii) Ageing of Receivables": "Entire book aged beyond 24 months; no fresh sales after 31.03.2025.",
+        "(iv) Legal Enforceability & Documentation": "No written acknowledgment of debt or recovery suit on record.",
+        "(v) Past Recovery & Servicing Record": "No post-CIRP recovery record furnished by RP.",
+        "(vi) Macroeconomic & Industry Factors": "CD ceased trading; debtors have no commercial incentive to pay promptly.",
+        "(vii) Any Other Relevant Parameter": "Missing addresses and GSTIN/PAN impairs independent traceability."
+      }
+    },
+    {
+      "id": "A03",
+      "bs_head": "Current Assets",
+      "name": "Bank Balances in Current Accounts",
+      "book_value": 1.84,
+      "valuation_base_value": 1.64,
+      "rule_id": "bank_verified",
+      "demand_email_date": "28.09.2026",
+      "docs_demanded": [
+        "Bank statements covering 10.06.2026",
+        "Bank Reconciliation Statements (BRS)",
+        "Complete list of bank accounts"
+      ],
+      "docs_received_status": "Bank statements received verifying Rs. 1.64 Lakhs across two current accounts; difference of Rs. 0.20 Lakhs unreconciled in absence of BRS."
+    },
+    {
+      "id": "A04",
+      "bs_head": "Current Assets",
+      "name": "Cash on Hand",
+      "book_value": 0.16,
+      "rule_id": "cash_unverified",
+      "demand_email_date": "28.09.2026",
+      "docs_demanded": [
+        "Physical cash balance certificate as on 10.06.2026"
+      ],
+      "docs_received_status": "Not furnished by the RP till date of Report."
+    },
+    {
+      "id": "A05",
+      "bs_head": "Non-Current Assets",
+      "name": "Deferred Tax Assets (net)",
+      "book_value": 1083.96,
+      "rule_id": "deferred_tax_asset",
+      "include_in_conclusion_total": false,
+      "demand_email_date": "28.09.2026",
+      "docs_demanded": [
+        "DTA computation & tax projections"
+      ],
+      "docs_received_status": "Accounting entry under AS 22; CD ceased operations with nil revenue and no virtual certainty of future taxable profits."
+    }
+  ]
+}

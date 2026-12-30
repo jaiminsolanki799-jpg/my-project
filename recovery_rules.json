@@ -1,0 +1,216 @@
+{
+  "version": "2026.1",
+  "description": "Precedent-based recovery rules distilled from IBBI SFA CIRP valuation reports (Areli, Millennia, Ozone, Eurocoin). All percentages are defaults subject to valuer review and manual override.",
+  "rules": [
+    {
+      "id": "bank_verified",
+      "category": "cash_and_bank",
+      "condition": "Bank statement covering CIRP date received and verified with no encumbrance/lien",
+      "fv_pct": 100.0,
+      "lv_pct_of_fv": 100.0,
+      "premise_fv": "Existing Use",
+      "premise_lv": "Existing Use",
+      "rationale": "Money lying in a scheduled bank verified against bank statements as on the Valuation Date is realisable at face value."
+    },
+    {
+      "id": "bank_unverified",
+      "category": "cash_and_bank",
+      "condition": "No bank statement, BRS, or independent balance confirmation furnished by RP",
+      "fv_pct": 0.0,
+      "lv_pct_of_fv": 0.0,
+      "premise_fv": "Existing Use",
+      "premise_lv": "Orderly Liquidation",
+      "rationale": "In the absence of bank statements, independent balance confirmations, or BRS, the existence and realisability of the balance as on the Valuation Date could not be verified; accordingly considered NIL."
+    },
+    {
+      "id": "cash_verified",
+      "category": "cash_on_hand",
+      "condition": "Physical cash balance certificate / custody confirmation provided by RP",
+      "fv_pct": 100.0,
+      "lv_pct_of_fv": 100.0,
+      "premise_fv": "Existing Use",
+      "premise_lv": "Existing Use",
+      "rationale": "Physical cash in hand confirmed as taken into custody by the RP as on the Valuation Date is realisable at face value."
+    },
+    {
+      "id": "cash_unverified",
+      "category": "cash_on_hand",
+      "condition": "No physical cash balance certificate provided by RP",
+      "fv_pct": 0.0,
+      "lv_pct_of_fv": 0.0,
+      "premise_fv": "Existing Use",
+      "premise_lv": "Orderly Liquidation",
+      "rationale": "In the absence of a physical cash balance certificate from the RP as on the Valuation Date, the existence and custody of cash could not be verified; accordingly considered NIL."
+    },
+    {
+      "id": "receivables_third_party_doubtful_24m",
+      "category": "trade_receivables",
+      "condition": "Third-party debtors aged >24 months (within 36 months), no confirmations, CD ceased operations",
+      "fv_pct": 20.0,
+      "lv_pct_of_fv": 50.0,
+      "premise_fv": "Existing Use",
+      "premise_lv": "Orderly Liquidation",
+      "rationale": "Aged beyond 24 months with no acknowledgments of debt or recovery proceedings and ceased trading weakens negotiating leverage; conservative 20% FV and 50% of FV as LV adopted."
+    },
+    {
+      "id": "receivables_time_barred",
+      "category": "trade_receivables",
+      "condition": "Aged >36 months with no written acknowledgment of debt or legal proceedings (Limitation Act, 1963)",
+      "fv_pct": 0.0,
+      "lv_pct_of_fv": 0.0,
+      "premise_fv": "Existing Use",
+      "premise_lv": "Orderly Liquidation",
+      "rationale": "Outstanding for more than three years without written acknowledgment of debt or pending recovery proceedings is deemed time-barred under the Limitation Act, 1963; accordingly considered NIL."
+    },
+    {
+      "id": "receivables_related_party_weak",
+      "category": "trade_receivables",
+      "condition": "Related-party debtor with negative net worth and no balance confirmation",
+      "fv_pct": 10.0,
+      "lv_pct_of_fv": 50.0,
+      "premise_fv": "Existing Use",
+      "premise_lv": "Orderly Liquidation",
+      "rationale": "Related-party exposure where the counterparty reports negative net worth and no balance confirmation or current financials are available; 10% FV and 50% of FV as LV adopted."
+    },
+    {
+      "id": "loan_active_positive_nw",
+      "category": "loans_and_advances",
+      "condition": "Borrower active on MCA with positive net worth, but no loan agreement or confirmation",
+      "fv_pct": 20.0,
+      "lv_pct_of_fv": 50.0,
+      "premise_fv": "Existing Use",
+      "premise_lv": "Orderly Liquidation",
+      "rationale": "Borrower is active with positive net worth per latest MCA filings, indicating some recoverability, tempered by absence of loan agreement and balance confirmation."
+    },
+    {
+      "id": "loan_active_negative_nw",
+      "category": "loans_and_advances",
+      "condition": "Borrower active on MCA with negative net worth and no supporting documents",
+      "fv_pct": 5.0,
+      "lv_pct_of_fv": 40.0,
+      "premise_fv": "Existing Use",
+      "premise_lv": "Orderly Liquidation",
+      "rationale": "Borrower is active but reflects negative net worth and no loan agreement or confirmation is available; nominal 5% FV and 40% of FV as LV adopted."
+    },
+    {
+      "id": "loan_within_24m_traced_bank",
+      "category": "loans_and_advances",
+      "condition": "Loan traced to bank statement & ledger, <24 months old (within limitation), no agreement",
+      "fv_pct": 50.0,
+      "lv_pct_of_fv": 50.0,
+      "premise_fv": "Existing Use",
+      "premise_lv": "Orderly Liquidation",
+      "rationale": "Disbursement traced to bank statement and ledger and well within limitation (<24 months), though undocumented; 50% FV and 25% of book value (50% of FV) as LV adopted."
+    },
+    {
+      "id": "loan_borrower_under_cirp",
+      "category": "loans_and_advances",
+      "condition": "Counterparty itself is undergoing CIRP",
+      "fv_pct": 0.0,
+      "lv_pct_of_fv": 0.0,
+      "premise_fv": "Existing Use",
+      "premise_lv": "Orderly Liquidation",
+      "rationale": "Counterparty is undergoing CIRP with no supporting documents or admitted claim confirmation; recovery is remote and considered NIL (or nominal 2% where resolution prospects exist)."
+    },
+    {
+      "id": "vendor_advance_unverified",
+      "category": "vendor_advances",
+      "condition": "Static vendor advance with no PO, contract, or vendor confirmation",
+      "fv_pct": 15.0,
+      "lv_pct_of_fv": 33.33,
+      "premise_fv": "Existing Use",
+      "premise_lv": "Orderly Liquidation",
+      "rationale": "No PO, contract, or vendor confirmation furnished; CD having ceased trading, prospect of supply or refund is remote."
+    },
+    {
+      "id": "security_deposit_unverified",
+      "category": "security_deposits",
+      "condition": "Rent/utility deposit with no agreement or counterparty confirmation",
+      "fv_pct": 25.0,
+      "lv_pct_of_fv": 50.0,
+      "premise_fv": "Existing Use",
+      "premise_lv": "Orderly Liquidation",
+      "rationale": "Refund is subject to surrender of premises/connection and adjustment of arrears/counterclaims; in absence of confirmation, conservative recovery adopted."
+    },
+    {
+      "id": "security_deposit_absorbed_by_dues",
+      "category": "security_deposits",
+      "condition": "Outstanding utility/lessor dues exceed deposit or connection stands in third-party/partner name",
+      "fv_pct": 0.0,
+      "lv_pct_of_fv": 0.0,
+      "premise_fv": "Existing Use",
+      "premise_lv": "Orderly Liquidation",
+      "rationale": "Accumulated arrears exceed the deposit amount (or connection is not in the Corporate Debtor's name), leaving no refundable surplus; accordingly considered NIL."
+    },
+    {
+      "id": "tds_verified_ais_26as",
+      "category": "tax_balances",
+      "condition": "TDS receivable verified against Form 26AS / AIS, ITR filing status pending",
+      "fv_pct": 80.0,
+      "lv_pct_of_fv": 62.5,
+      "premise_fv": "Existing Use",
+      "premise_lv": "Orderly Liquidation",
+      "rationale": "Credit stands evidenced in Income Tax Department records (AIS/26AS), subject to ITR processing, refund timelines, and set-off against tax demands."
+    },
+    {
+      "id": "gst_itc_verified_portal_going_concern",
+      "category": "tax_balances",
+      "condition": "GST Electronic Credit Ledger verified, realisable by set-off on resolution but not refundable in cash on liquidation",
+      "fv_pct": 50.0,
+      "lv_pct_of_fv": 0.0,
+      "premise_fv": "Existing Use",
+      "premise_lv": "Forced Realisation",
+      "rationale": "Unutilised GST ITC is realisable only by set-off against future output tax on continuity of business (50% FV), and is not freely refundable in cash under Section 54 CGST Act on liquidation (NIL LV)."
+    },
+    {
+      "id": "gst_itc_unverified_or_non_operational",
+      "category": "tax_balances",
+      "condition": "No GST portal ledger/reconciliation furnished or CD permanently non-operational",
+      "fv_pct": 0.0,
+      "lv_pct_of_fv": 0.0,
+      "premise_fv": "Existing Use",
+      "premise_lv": "Forced Realisation",
+      "rationale": "Statutory concession under CGST Act not freely transferable or monetisable without future taxable outward supplies and supporting reconciliations; considered NIL."
+    },
+    {
+      "id": "unquoted_subsidiary_negative_nav",
+      "category": "investments",
+      "condition": "Unquoted equity in active subsidiary with negative Adjusted NAV, no share certificates or current FS",
+      "fv_pct": 10.0,
+      "lv_pct_of_fv": 50.0,
+      "premise_fv": "Existing Use",
+      "premise_lv": "Orderly Liquidation",
+      "rationale": "Adjusted NAV is negative and share certificates/current financials are unavailable; nominal 10% FV and 50% of FV as LV assigned on an indicative basis (or NIL if fully impaired)."
+    },
+    {
+      "id": "deferred_tax_asset",
+      "category": "deferred_tax",
+      "condition": "Deferred Tax Asset (net) under AS 22 / Ind AS 12",
+      "fv_pct": 0.0,
+      "lv_pct_of_fv": 0.0,
+      "premise_fv": "Not Applicable",
+      "premise_lv": "Not Applicable",
+      "rationale": "Accounting entry under AS 22 with no right to receive money; virtual certainty of future taxable profits is absent under CIRP and the asset is not transferable; considered NIL."
+    },
+    {
+      "id": "software_license_tally",
+      "category": "intangibles",
+      "condition": "Off-the-shelf accounting software (e.g., Tally) restricted by EULA",
+      "fv_pct": 0.0,
+      "lv_pct_of_fv": 0.0,
+      "premise_fv": "Existing Use",
+      "premise_lv": "Orderly Liquidation",
+      "rationale": "Non-transferable end-user license agreement with no active secondary market or supporting license records; considered NIL."
+    },
+    {
+      "id": "outside_class_demarcation",
+      "category": "outside_class",
+      "condition": "Land, Building, Real Estate WIP, or Plant & Machinery outside SFA class",
+      "fv_pct": null,
+      "lv_pct_of_fv": null,
+      "premise_fv": "Outside the class",
+      "premise_lv": "Outside the class",
+      "rationale": "Falls outside the asset class 'Securities or Financial Assets' and is to be valued by the Registered Valuer appointed for Land & Building / Plant & Machinery."
+    }
+  ]
+}
